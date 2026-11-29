@@ -31,6 +31,16 @@ echo "sdk.dir=/path/to/android-sdk" > local.properties
 
 Open the project in Android Studio (this folder as the Gradle root) to run it on a device or emulator. The app needs camera permission to scan; typing a code works without it.
 
+## Scanner
+
+`ui/ScannerView.kt` uses CameraX and the bundled ML Kit barcode model (`com.google.mlkit:barcode-scanning`, so no Play Services download is needed), with Data Matrix and QR enabled.
+
+- Image analysis asks for about 1920x1080 (CameraX otherwise defaults to 640x480, which is too coarse for a small Data Matrix on a tube), with `STRATEGY_KEEP_ONLY_LATEST`.
+- Every other frame is also tried with inverted luma, for light-on-dark or etched codes.
+- Tap the preview to focus; 1×/2×/3× zoom chips let a small code fill the frame from a distance the lens can focus at.
+- Every frame is closed on every path, and ML Kit or camera errors are logged (`adb logcat -s TubeScanner`) and shown on screen.
+- A debug line shows the decoder, analysis resolution and rotation, frames analysed (and how many inverted), zoom, and the last result or error. Repeats of the same value within 1.5 s are debounced, which a continuous batch session will need.
+
 ## Layout
 
 | Path | What it holds |
