@@ -12,8 +12,8 @@ android {
         applicationId = "org.bioid.tubecheck"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0-proto"
+        versionCode = 3
+        versionName = "0.2.1-scanfix"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

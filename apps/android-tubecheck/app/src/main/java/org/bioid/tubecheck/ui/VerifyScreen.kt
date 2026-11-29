@@ -130,7 +130,7 @@ fun VerifyScreen(vm: VerifyViewModel = viewModel()) {
         Text(network.caption, style = MaterialTheme.typography.bodySmall, color = Ink.copy(alpha = 0.7f))
 
         if (scanning) {
-            Box(Modifier.fillMaxWidth().height(260.dp).clip(RoundedCornerShape(16.dp))) {
+            Box(Modifier.fillMaxWidth().height(380.dp).clip(RoundedCornerShape(16.dp))) {
                 ScannerView(Modifier.fillMaxSize()) { raw ->
                     scanning = false
                     val parsed = parseScan(raw)

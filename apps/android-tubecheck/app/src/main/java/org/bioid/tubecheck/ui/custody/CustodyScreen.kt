@@ -502,7 +502,7 @@ private fun CodeEntry(onCode: (String) -> Unit) {
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { scanning = it }
 
     if (scanning) {
-        Box(Modifier.fillMaxWidth().height(240.dp).clip(RoundedCornerShape(16.dp))) {
+        Box(Modifier.fillMaxWidth().height(360.dp).clip(RoundedCornerShape(16.dp))) {
             ScannerView(Modifier.fillMaxSize()) { raw ->
                 scanning = false
                 val parsed = parseScan(raw)
